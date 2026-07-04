@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Archivist's Trial — A Quiz of Ages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-frame">
+  <div class="corner tl"><svg viewBox="0 0 46 46"><path d="M2 2 Q2 30 30 30 M2 2 Q30 2 30 30" stroke="#A9812E" stroke-width="2" fill="none"/><circle cx="2" cy="2" r="3" fill="#A9812E"/></svg></div>
+  <div class="corner tr"><svg viewBox="0 0 46 46"><path d="M2 2 Q2 30 30 30 M2 2 Q30 2 30 30" stroke="#A9812E" stroke-width="2" fill="none"/><circle cx="2" cy="2" r="3" fill="#A9812E"/></svg></div>
+  <div class="corner bl"><svg viewBox="0 0 46 46"><path d="M2 2 Q2 30 30 30 M2 2 Q30 2 30 30" stroke="#A9812E" stroke-width="2" fill="none"/><circle cx="2" cy="2" r="3" fill="#A9812E"/></svg></div>
+  <div class="corner br"><svg viewBox="0 0 46 46"><path d="M2 2 Q2 30 30 30 M2 2 Q30 2 30 30" stroke="#A9812E" stroke-width="2" fill="none"/><circle cx="2" cy="2" r="3" fill="#A9812E"/></svg></div>
+
+  <!-- ============ START SCREEN ============ -->
+  <div class="screen active" id="screen-start">
+    <div class="eyebrow">Est. in the Republic of Letters</div>
+    <div class="title-main">The Archivist's Trial</div>
+    <div class="subtitle">Choose your chamber, set your candle, and prove your learning</div>
+    <div class="rule"></div>
+
+    <div class="eyebrow" style="margin-bottom:10px;">I. Select a Chamber</div>
+    <div class="chamber-grid" id="chamberGrid"></div>
+
+    <div class="eyebrow" style="margin-bottom:6px;">II. Set the Candle</div>
+    <div class="difficulty-row" id="diffRow"></div>
+
+    <div class="begin-wrap">
+      <button class="seal-button" id="beginBtn" disabled>
+        <span class="ring"></span>
+        Begin the<br>Trial
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-top">
+      <div class="stat"><span>Score</span><b id="scoreVal">0</b></div>
+      <div class="candle-wrap">
+        <span class="flame">🕯️</span>
+        <div class="candle-track"><div class="candle-fill" id="candleFill"></div></div>
+      </div>
+      <div class="stat"><span>Streak</span><b id="streakVal">0</b></div>
+    </div>
+
+    <div class="ribbon" id="progressLabel">Leaf 1 of 8</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+    <div class="question-card">
+      <div class="cat-tag" id="catTag">Chronicles</div>
+      <span class="dropcap" id="dropCap">Q</span>
+      <span class="question-text" id="questionText">Loading question…</span>
+      <div style="clear:both;"></div>
+    </div>
+
+    <div class="options" id="optionsWrap"></div>
+
+    <div class="quiz-bottom-row">
+      <button class="hint-btn" id="hintBtn">🔍 Consult the Archive (1 use)</button>
+      <button class="next-btn" id="nextBtn">Turn the Page →</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <div class="screen" id="screen-result">
+    <div class="certificate">
+      <div class="eyebrow">Herewith Certified</div>
+      <div class="medal" id="medalIcon">🏅</div>
+      <div class="grade-name" id="gradeName">Senior Scholar</div>
+      <div class="grade-sub" id="gradeSub">"…having answered with distinction"</div>
+
+      <div class="score-grid">
+        <div class="score-box"><div class="val" id="finalScore">0</div><div class="lbl">Total Score</div></div>
+        <div class="score-box"><div class="val" id="finalAccuracy">0%</div><div class="lbl">Accuracy</div></div>
+        <div class="score-box"><div class="val" id="finalStreak">0</div><div class="lbl">Best Streak</div></div>
+      </div>
+
+      <div class="rule"></div>
+
+      <div class="eyebrow">Sign the Archive</div>
+      <div class="name-row">
+        <input type="text" class="name-input" id="nameInput" placeholder="Your name, scholar…" maxlength="24">
+        <button class="save-btn" id="saveBtn">Seal it In</button>
+      </div>
+
+      <div class="hall">
+        <h3>✦ Hall of Fame ✦</h3>
+        <ol id="hallList"></ol>
+      </div>
+
+      <div class="result-actions">
+        <button class="ghost-btn" id="retryBtn">↺ Retry this Chamber</button>
+        <button class="ghost-btn" id="homeBtn">🏛 Return to the Archive</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="seal-overlay" id="sealOverlay"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
